@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmed | BookMyShowcase</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <section class="confirmation-wrapper">
+
+        <div class="confirmation-card">
+
+            <div class="success-icon">✓</div>
+
+            <p class="eyebrow">BOOKING SUCCESSFUL</p>
+
+            <h1>You're all set!</h1>
+
+            <p>
+                Thank you for choosing BookMyShowcase.
+                Your next unforgettable experience awaits.
+            </p>
+
+            <div class="booking-details">
+
+                <div>
+                    <span>Booking Name</span>
+                    <strong id="confirmName"></strong>
+                </div>
+
+                <div>
+                    <span>Event</span>
+                    <strong id="confirmEvent"></strong>
+                </div>
+
+                <div>
+                    <span>Tickets</span>
+                    <strong id="confirmTickets"></strong>
+                </div>
+
+                <div>
+                    <span>Price per ticket</span>
+                    <strong id="confirmPrice"></strong>
+                </div>
+
+                <div>
+                    <span>Total Amount</span>
+                    <strong id="confirmTotal"></strong>
+                </div>
+
+            </div>
+
+            <a href="index.html" class="primary-btn">
+                Back to Home ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        // GET BOOKING DETAILS
+
+        const booking = JSON.parse(
+            sessionStorage.getItem("bookingDetails")
+        );
+
+        // CHECK WHETHER BOOKING EXISTS
+
+        if (!booking) {
+
+            window.location.href = "index.html";
+
+        } else {
+
+            document.getElementById("confirmName")
+                .textContent = booking.name;
+
+            document.getElementById("confirmEvent")
+                .textContent = booking.event;
+
+            document.getElementById("confirmTickets")
+                .textContent = booking.tickets;
+
+            document.getElementById("confirmPrice")
+                .textContent = "₹" + booking.price;
+
+            document.getElementById("confirmTotal")
+                .textContent = "₹" + booking.total;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
